@@ -5,7 +5,8 @@ let parent = document.body;
 
 class Crab {
   constructor() {
-    this.lastMove = -Math.random() * moveCooldown;
+    this.offset = -Math.random() * moveCooldown;
+    this.lastMove = this.offset;
     this.elem = document.createElement("div");
     this.elem.innerText = "🦀";
     this.x = 0;
@@ -43,7 +44,7 @@ function update(time) {
   for (let crab of crabs) {
     if (time - crab.lastMove > moveCooldown) {
       crab.move();
-      crab.lastMove += moveCooldown * (Math.random() * 0.1 + 1);
+      crab.lastMove = time + moveCooldown + crab.offset;
     } 
   }
   
