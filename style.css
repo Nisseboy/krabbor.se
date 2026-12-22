@@ -77,9 +77,4 @@ a {
     padding: 0.2rem;
     background-color: bisque;
   }
-
-  display: none;
-  @media (pointer:none), (pointer:coarse) {
-    display: block;
-  }
 }
