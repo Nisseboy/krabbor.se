@@ -9,6 +9,8 @@ let ctx = canvas.getContext("2d");
 let moveCooldown = 5;
 let crabCount = 10;
 
+let crabSprites = ["🦀", "🦎", "🪰"];
+
 class Crab {
   constructor() {
     this.setTarget();
@@ -21,6 +23,8 @@ class Crab {
     this.speed = 60 + Math.random() * 60;
 
     this.cooldown = Math.random() * moveCooldown;
+
+    this.sprite = crabSprites[Math.floor(Math.random() * crabSprites.length)];
   }
   setTarget() {
     this.targetx = Math.random() * w;
@@ -58,7 +62,7 @@ class Crab {
     ctx.translate(this.x, this.y);
     ctx.rotate(this.dir + Math.PI * 0.5);
     ctx.scale(this.size, this.size);
-    ctx.fillText("🦀", 0, 0);
+    ctx.fillText(this.sprite, 0, 0);
 
     ctx.restore();
   }
